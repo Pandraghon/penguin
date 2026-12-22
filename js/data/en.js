@@ -181,16 +181,18 @@ const data = {
                     icon_text: 'Job',
                     start: '2025',
                     end: 'Today',
-                    title: 'IT Project Manager',
+                    title: 'IT Projects Manager',
                     location: 'Final Advanced Materials, France',
                     description: `<ul>
-                    <li>Assessment of HR requirements: attendance management, recruitment, employee evaluations, and training.</li>
-                    <li>Creation of an action plan.</li>
-                    <li>Integration and configuration of HR modules in Odoo ERP.</li>
+                    <li>Taking into account internal specifications regarding human resources, production, inventory management, project management, and accounting.</li>
+                    <li>Needs analysis and creation of an action plans.</li>
+                    <li>Contributing to the continuous improvement of the company's tools.</li>
+                    <li>Integration and configuration of modules in Odoo ERP.</li>
                     <li>Developments to implement features not native to the tool.</li>
+                    <li>Creating dynamic dashboards.</li>
                     <li>Functional and technical training for users on the use and customization of the Odoo ERP.</li>
                     </ul>`,
-                    technologies: `ERP, Python, XML`,
+                    technologies: `ERP, Python, XML, ZPL`,
                 }, {
                     id: 'syentys',
                     icon: 'briefcase',
@@ -289,7 +291,7 @@ const data = {
                     id: 'gw2trivia',
                     name: 'GW2Trivia',
                     for: 'Personal project',
-                    description: 'Website for "Questions pour un Quaggan", a general knowledge quiz on the GW2 universe',
+                    description: 'Website for "Questions pour un Quaggan", a general knowledge quiz on the GW2 universe. ArenaNet Partner.',
                     technologies: ['NodeJS', 'PostgreSQL', 'plpgsql', 'Postgraphile', 'QraphQL', 'JS', 'API', 'SEO', 'HTML', 'CSS', 'Docker'],
                     git: 'https://github.com/gw2ocs/gw2trivia',
                     url: 'https://gw2trivia.com'
