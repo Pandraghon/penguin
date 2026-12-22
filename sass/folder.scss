@@ -1,5 +1,7 @@
-@import 'base';
-@import 'contact';
+@use "sass:color";
+@use "sass:list";
+@use 'base';
+@use 'contact';
 
 $body-background-color: #9cf;
 $folder-background-color: #ffd480;
@@ -8,7 +10,7 @@ $tab-background-colors: (#ffb347, #dea5a4, #f49ac2, #cb99c9);
 $border-radius: 5px;
 $subtitle-color: midnightblue;
 
-@import 'timeline';
+@use 'timeline';
 
 // @see https://github.com/ozh/github-colors/blob/master/colors.json
 $meter-color-default: #4fa2f7;
@@ -17,19 +19,19 @@ $meter-language-color:  (#f34b7d, #b07219,  #ccc,   #555, #aaa,   rgb(209, 68, 3
 
 @font-face {
   font-family: "TabFont";
-  src: url($font-path + 'journal/journal.ttf') format('truetype');
+  src: url(base.$font-path + 'journal/journal.ttf') format('truetype');
 }
 @font-face {
   font-family: "SmallTitleFont";
-  src: url($font-path + 'enigmatic/Enigma__2.ttf') format('truetype');
+  src: url(base.$font-path + 'enigmatic/Enigma__2.ttf') format('truetype');
 }
 @font-face {
   font-family: "TextFont";
-  src: url($font-path + 'candela/CandelaBook.otf') format('opentype');
+  src: url(base.$font-path + 'candela/CandelaBook.otf') format('opentype');
 }
 @font-face {
   font-family: "TitleFont";
-  src: url($font-path + 'ubuntu/UbuntuMono-R.ttf') format('truetype');
+  src: url(base.$font-path + 'ubuntu/UbuntuMono-R.ttf') format('truetype');
 }
 
 html,
@@ -73,7 +75,7 @@ body {
 
   .folder-frontpage {
     position: absolute;
-    z-index: 10 + length($tab-background-colors) + 1;
+    z-index: 10 + list.length($tab-background-colors) + 1;
     width: 210px;
     height: 340px;
     transform-origin: left center;
@@ -81,7 +83,7 @@ body {
     transition: all .4s ease;
     border-top-right-radius: $border-radius;
     border-bottom-right-radius: $border-radius;
-    background-color: darken($folder-background-color, 5);
+    background-color: color.adjust($folder-background-color, $lightness: -5);
     box-shadow: 0 0 20px 2px rgba(0, 0, 0, .3);
   }
 
@@ -91,7 +93,7 @@ body {
     text-align: right;
     transform-origin: right top;
     transform: translateX(-100%) rotateZ(-90deg);
-    box-shadow: inset 0 -1px 0 0 darken($folder-background-color, 20), inset 0 -2px 0 0 lighten($folder-background-color, 10);
+    box-shadow: inset 0 -1px 0 0 color.adjust($folder-background-color, $lightness: -20), inset 0 -2px 0 0 color.adjust($folder-background-color, $lightness: 10);
   }
 
   .folder-label {
@@ -125,7 +127,7 @@ body {
     top: 10px;
     right: 25px;
     transition: all .2s ease;
-    border: 1px solid darken($page-background-color, 13);
+    border: 1px solid color.adjust($page-background-color, $lightness: -13);
     background-color: $page-background-color;
     box-shadow: 0 0 5px 5px rgba(0, 0, 0, .05);
 
@@ -145,9 +147,9 @@ body {
       box-shadow: 2px 0 2px 2px rgba(0, 0, 0, .05);
     }
 
-    @for $i from 1 through length($tab-background-colors) {
+    @for $i from 1 through list.length($tab-background-colors) {
       &:nth-of-type(#{$i}) {
-        z-index: 10 + length($tab-background-colors) + 1 - $i;
+        z-index: 10 + list.length($tab-background-colors) + 1 - $i;
         transform: rotate(#{$i}deg) translateX($i - 1%);
 
         &:hover, &:focus {
@@ -156,7 +158,7 @@ body {
 
         .tab {
            top: -30px + 65px * ($i - 1);
-           background-color: nth($tab-background-colors, $i);
+           background-color: list.nth($tab-background-colors, $i);
          }
       }
     }
@@ -330,8 +332,8 @@ h1 {
 
 @mixin meter-color($color) {
   &::-webkit-meter-optimum-value {
-    background: transparentize($color, .5);
-    border: 1px solid darken($color, 12);
+    background: color.adjust($color, $alpha: -.5);
+    border: 1px solid color.adjust($color, $lightness: -12);
   }
 }
 
@@ -399,18 +401,18 @@ meter {
   }
 }
 
-@for $i from 1 through length($meter-language) {
-  $c: nth($meter-language-color, $i);
-  meter##{nth($meter-language, $i)} {
+@for $i from 1 through list.length($meter-language) {
+  $c: list.nth($meter-language-color, $i);
+  meter##{list.nth($meter-language, $i)} {
     @include meter-color($c);
 
     & + .comp-name {
-      @if lightness($c) > 50 {
-        color: darken($c, 30);
-        text-shadow: 0 0 2px 2px lighten($c, 10);
+      @if color.lightness($c) > 50 {
+        color: color.adjust($c, $lightness: -30);
+        text-shadow: 0 0 2px 2px color.adjust($c, $lightness: 10);
       } @else {
-        color: lighten($c, 50);
-        text-shadow: 0 0 2px 2px darken($c, 10);
+        color: color.adjust($c, $lightness: 50);
+        text-shadow: 0 0 2px 2px color.adjust($c, $lightness: -10);
       }
     }
   }
