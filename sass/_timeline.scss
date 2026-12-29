@@ -1,3 +1,7 @@
+@use "sass:color";
+
+$subtitle-color: midnightblue;
+
 .timeline-container {
   position: relative;
   padding: 1em 0;
@@ -12,7 +16,7 @@
     height: 100%;
     top: 0;
     left: 13px;
-    background: lighten($subtitle-color, 10);
+    background: color.adjust($subtitle-color, $lightness: 10);
   }
 }
 

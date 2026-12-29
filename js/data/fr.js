@@ -181,16 +181,18 @@ const data = {
                     icon_text: 'Emploi',
                     start: '2025',
                     end: 'Aujourd\'hui',
-                    title: 'Chef de projet informatique',
+                    title: 'Chef de projets informatiques',
                     location: 'Final Advanced Materials, Didenheim',
                     description: `<ul>
-                    <li>Prise en compte du cahier des charges des besoins RH : gestion des présences, du recrutement, des évaluations et des formations des employés.</li>
-                    <li>Constitution d'un plan d'action.</li>
-                    <li>Intégration et configuration des modules RH de l'ERP Odoo.</li>
+                    <li>Prise en compte des cahiers des charges internes concernant les ressources humaines, la production, la gestion de stock, la gestion de projets et la comptabilité.</li>
+                    <li>Analyse des besoins et constitution d'un plan d'action.</li>
+                    <li>Participation à l'amélioration continue des outils de l'entreprise.</li>
+                    <li>Intégration et configuration de modules de l'ERP Odoo.</li>
                     <li>Développements pour implémenter des fonctionnalités non natives à l'outil.</li>
+                    <li>Création de tableaux de bord dynamiques.</li>
                     <li>Formations fonctionnelles et techniques des utilisateurs à l'utilisation et la personnalisation de l'ERP Odoo.</li>
                     </ul>`,
-                    technologies: `ERP, Python, XML`,
+                    technologies: `ERP, Python, XML, ZPL`,
                 }, {
                     id: 'syentys',
                     icon: 'briefcase',
@@ -289,7 +291,7 @@ const data = {
                     id: 'gw2trivia',
                     name: 'GW2Trivia',
                     for: 'Projet personnel',
-                    description: 'Site web du jeu Questions pour un Quaggan, un quiz de culture générale sur l\'univers de GW2',
+                    description: 'Site web du jeu Questions pour un Quaggan, un quiz de culture générale sur l\'univers de Guild Wars 2. Partenaire ArenaNet.',
                     technologies: ['NodeJS', 'PostgreSQL', 'plpgsql', 'Postgraphile', 'QraphQL', 'JS', 'API', 'SEO', 'HTML', 'CSS', 'Docker'],
                     git: 'https://github.com/gw2ocs/gw2trivia',
                     url: 'https://gw2trivia.com'
