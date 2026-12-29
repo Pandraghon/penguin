@@ -406,7 +406,7 @@ meter {
     @include meter-color($c);
 
     & + .comp-name {
-      @if color.lightness($c) > 50 {
+      @if color.channel($c, "lightness", $space: hsl) > 50 {
         color: color.adjust($c, $lightness: -30);
         text-shadow: 0 0 2px 2px color.adjust($c, $lightness: 10);
       } @else {
