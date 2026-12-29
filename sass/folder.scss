@@ -2,6 +2,7 @@
 @use "sass:list";
 @use 'base';
 @use 'contact';
+@use 'timeline';
 
 $body-background-color: #9cf;
 $folder-background-color: #ffd480;
@@ -9,8 +10,6 @@ $page-background-color: #fafafa;
 $tab-background-colors: (#ffb347, #dea5a4, #f49ac2, #cb99c9);
 $border-radius: 5px;
 $subtitle-color: midnightblue;
-
-@use 'timeline';
 
 // @see https://github.com/ozh/github-colors/blob/master/colors.json
 $meter-color-default: #4fa2f7;
